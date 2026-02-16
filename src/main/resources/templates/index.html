@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<nav>
+    <h2>Quora</h2>
+    <div id = "navOptions">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/post/new}">New post</a>
+    </div>
+
+
+</nav>
+<div class="postFrame">
+    <div th:each="post : ${posts}" class="post">
+        <p class="postContant" th:text="${post.content}">
+        </p>
+        <h5 class = "username" th:text="'@' + ${post.username}"></h5>
+        <div class="options">
+            <form th:action="@{/post/delete/{id}(id=${post.id})}" method="post">
+
+            <button class="submit" type = "submit" onclick="confirm('Delete the post?')">delete</button>
+            </form>
+            <form th:action="@{/post/edit/{id}(id=${post.id})}" method="get">
+
+            <button class= "edit" type="submit">edit</button>
+            </form>
+        </div>
+    </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/newPost.css}">
+</head>
+<body>
+<nav>
+    <h2>Quora</h2>
+    <div id = "navOptions">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/post/new}">New post</a>
+    </div>
+
+
+</nav>
+<div class="newPostFrame">
+    <div class="newPost">
+        <form action="/post/new" method="post">
+            <div>
+                Username : <input type="text" name="username" id="username" placeholder="Enter your username"></div>
+            <div>Content: <Textarea name = "content" id="content" placeholder = " Write what you want to post about "></Textarea></div>
+            <div><button type="submit" onclick="confirm('Post about it?')">Post</button></div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/newPost.css}">
+</head>
+<body>
+<nav>
+    <h2>Quora</h2>
+    <div id = "navOptions">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/post/new}">New post</a>
+    </div>
+
+
+</nav>
+<div class="newPostFrame">
+    <div class="newPost">
+        <form th:action="@{/post/edit/{id}(id=${post.id})}" method="post" >
+            <input type="hidden" name="id" th:value="${post.id}" />
+            <div>
+                Username : <input type="text" name="username" id="username" th:value = "${post.username}" required></div>
+            <div>Content: <Textarea name = "content" id="content" th:text="${post.content}" required></Textarea></div>
+            <div><button type="submit" onclick="confirm('Edit Post?')">Edit</button></div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
