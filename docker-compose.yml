@@ -24,7 +24,7 @@ services:
       - quora-net
     restart: always
     ports:
-      - "8080:8080"
+      - "8888:8080"
     environment:
       SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/quora_db
     depends_on:
